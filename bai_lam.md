@@ -20,9 +20,9 @@ Công cụ AI đã dùng (ví dụ ChatGPT, Gemini, Claude, Copilot): Antigravit
 
 | Lỗi | Nguyên nhân (tệp, dòng) | Cách sửa | Test chứng minh |
 |---|---|---|---|
-| B1 |  |  |  |
-| B2 |  |  |  |
-| B3 |  |  |  |
+| B1 | `src/main/java/vn/rikkei/jobmatch/job/JobRepository.java` (dòng 13–14): dùng `j.skills = :skill` so khớp chính xác phân biệt hoa thường thay vì chuỗi con. | Đổi thành `lower(j.skills) like lower(concat('%', :skill, '%'))` trong `JobRepository.search`. | `InternBugFixTest#b1_locSkillKhongPhanBietHoaThuongTheoChuoiCon` (`.\gradlew.bat test` pass) |
+| B2 | `src/main/java/vn/rikkei/jobmatch/job/JobRepository.java` (dòng 13–14): câu JPQL `search` không lọc theo `j.status = 'OPEN'`. | Thêm điều kiện `j.status = 'OPEN'` vào `JobRepository.search`. | `InternBugFixTest#b2_danhSachTinChiGomTinOpen` (`.\gradlew.bat test` pass) |
+| B3 | `src/main/java/vn/rikkei/jobmatch/application/ApplicationService.java` (dòng 24–30): hàm `apply` không kiểm tra trạng thái `Job` đã đóng (`CLOSED`). | Kiểm tra `!"OPEN".equalsIgnoreCase(job.getStatus())` và ném `BusinessException(HttpStatus.CONFLICT, "JOB_CLOSED", ...)`. | `InternBugFixTest#b3_nopHoSoVaoTinDaDongTra409JobClosed` (`.\gradlew.bat test` pass) |
 
 ## 3. Tính năng AI POST /api/ai/match (Mục 4.3)
 
